@@ -1,0 +1,94 @@
+{
+  "name": "Finance AI Demo",
+  "nodes": [
+    {
+      "name": "Teste manual",
+      "id": "733a81b7-80ea-4744-8fb0-67169bfcb50c",
+      "type": "n8n-nodes-base.manualTrigger",
+      "position": [
+        0,
+        0
+      ],
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "name": "Exemplos",
+      "id": "87f42445-367a-4fd6-89d7-253e43c4a013",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        240,
+        0
+      ],
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return ['Mercado TOTAL R$ 42,90','Metrô 8,50','Metrô 8,50','Padaria ilegível'].map(texto=>({json:{texto}}));"
+      }
+    },
+    {
+      "name": "Conferir despesas",
+      "id": "96e36a1c-29af-40ed-b2f2-90d594022b97",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        500,
+        0
+      ],
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const categoria=query=>{return /mercado|café|almoço|padaria/i.test(query)?'alimentacao':/ônibus|táxi|metrô/i.test(query)?'transporte':'outros';};\nreturn [...new Set($input.all().map(i=>i.json.texto))].map(texto=>{\n const v=texto.match(/(?<![\\d.,-])\\d{1,7},\\d{2}(?!\\d)/g)||[];\n return {json:{texto,categoria:categoria(texto),centavos:v.length===1?Number(v[0].replace(',',''))||null:null}};\n});"
+      }
+    },
+    {
+      "name": "Somar",
+      "id": "2f7a11c0-9056-4777-9fff-f2679c3ebb4b",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        750,
+        0
+      ],
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const itens=$input.all().map(i=>i.json);return [{json:{itens,total:itens.reduce((a,i)=>a+(i.centavos||0),0)}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Teste manual": {
+      "main": [
+        [
+          {
+            "node": "Exemplos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Exemplos": {
+      "main": [
+        [
+          {
+            "node": "Conferir despesas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conferir despesas": {
+      "main": [
+        [
+          {
+            "node": "Somar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
