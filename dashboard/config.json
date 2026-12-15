@@ -1,0 +1,271 @@
+{
+  "kind": 2,
+  "name": "Finance AI",
+  "heading": "Visão financeira",
+  "subtitle": "Acompanhe despesas e confira os lançamentos do período.",
+  "list": "Lançamentos",
+  "saved": "Conferidos",
+  "action": "Marcar como conferido",
+  "stats": [
+    "Total de despesas",
+    "Lançamentos",
+    "Conferidos"
+  ],
+  "chart": "Despesas em reais",
+  "dist": "Por categoria",
+  "accent": "#008575",
+  "rows": [
+    {
+      "id": "demo0",
+      "day": 0,
+      "title": "Mercado",
+      "group": "Alimentação",
+      "sub": "Recibo",
+      "value": 4290,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo1",
+      "day": 0,
+      "title": "Metrô",
+      "group": "Transporte",
+      "sub": "Áudio",
+      "value": 850,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo2",
+      "day": 1,
+      "title": "Energia elétrica",
+      "group": "Moradia",
+      "sub": "Recibo",
+      "value": 18430,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo3",
+      "day": 2,
+      "title": "Cinema",
+      "group": "Lazer",
+      "sub": "Áudio",
+      "value": 3500,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo4",
+      "day": 3,
+      "title": "Padaria",
+      "group": "Alimentação",
+      "sub": "Recibo",
+      "value": 2140,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo5",
+      "day": 4,
+      "title": "Transporte por app",
+      "group": "Transporte",
+      "sub": "Áudio",
+      "value": 2470,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo6",
+      "day": 4,
+      "title": "Internet",
+      "group": "Moradia",
+      "sub": "Recibo",
+      "value": 9990,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo7",
+      "day": 5,
+      "title": "Livraria",
+      "group": "Lazer",
+      "sub": "Áudio",
+      "value": 5600,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo8",
+      "day": 6,
+      "title": "Mercado",
+      "group": "Alimentação",
+      "sub": "Recibo",
+      "value": 4290,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo9",
+      "day": 7,
+      "title": "Metrô",
+      "group": "Transporte",
+      "sub": "Áudio",
+      "value": 850,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo10",
+      "day": 9,
+      "title": "Energia elétrica",
+      "group": "Moradia",
+      "sub": "Recibo",
+      "value": 18430,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo11",
+      "day": 10,
+      "title": "Cinema",
+      "group": "Lazer",
+      "sub": "Áudio",
+      "value": 3500,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo12",
+      "day": 11,
+      "title": "Padaria",
+      "group": "Alimentação",
+      "sub": "Recibo",
+      "value": 2140,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo13",
+      "day": 11,
+      "title": "Transporte por app",
+      "group": "Transporte",
+      "sub": "Áudio",
+      "value": 2470,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo14",
+      "day": 12,
+      "title": "Internet",
+      "group": "Moradia",
+      "sub": "Recibo",
+      "value": 9990,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo15",
+      "day": 13,
+      "title": "Livraria",
+      "group": "Lazer",
+      "sub": "Áudio",
+      "value": 5600,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo16",
+      "day": 14,
+      "title": "Mercado",
+      "group": "Alimentação",
+      "sub": "Recibo",
+      "value": 4290,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo17",
+      "day": 16,
+      "title": "Metrô",
+      "group": "Transporte",
+      "sub": "Áudio",
+      "value": 850,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo18",
+      "day": 18,
+      "title": "Energia elétrica",
+      "group": "Moradia",
+      "sub": "Recibo",
+      "value": 18430,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo19",
+      "day": 20,
+      "title": "Cinema",
+      "group": "Lazer",
+      "sub": "Áudio",
+      "value": 3500,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo20",
+      "day": 21,
+      "title": "Padaria",
+      "group": "Alimentação",
+      "sub": "Recibo",
+      "value": 2140,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo21",
+      "day": 21,
+      "title": "Transporte por app",
+      "group": "Transporte",
+      "sub": "Áudio",
+      "value": 2470,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo22",
+      "day": 22,
+      "title": "Internet",
+      "group": "Moradia",
+      "sub": "Recibo",
+      "value": 9990,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo23",
+      "day": 23,
+      "title": "Livraria",
+      "group": "Lazer",
+      "sub": "Áudio",
+      "value": 5600,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo24",
+      "day": 24,
+      "title": "Mercado",
+      "group": "Alimentação",
+      "sub": "Recibo",
+      "value": 4290,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo25",
+      "day": 25,
+      "title": "Metrô",
+      "group": "Transporte",
+      "sub": "Áudio",
+      "value": 850,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo26",
+      "day": 28,
+      "title": "Energia elétrica",
+      "group": "Moradia",
+      "sub": "Recibo",
+      "value": 18430,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    },
+    {
+      "id": "demo27",
+      "day": 29,
+      "title": "Cinema",
+      "group": "Lazer",
+      "sub": "Áudio",
+      "value": 3500,
+      "detail": "Valor extraído de um exemplo fictício. Confira a categoria e o valor antes de marcar."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Finance AI • Painel",
+  "nodes": [
+    {
+      "name": "Consultar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b7e8ba51-063d-4cab-a02f-5e003e25118e",
+      "webhookId": "824942d2-eb8f-487e-9e83-140c24219296",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "finance-painel",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "allEntries",
+        "options": {}
+      }
+    },
+    {
+      "name": "Ler dados",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        280,
+        0
+      ],
+      "id": "04336711-bbc5-4286-b6fd-5be14e4230a2",
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT 'db-'||id id, 'Despesa · '||left(id,8) title,resultado->>'categoria' AS \"group\",GREATEST(0,current_date-recebido::date) AS day,(resultado->>'centavos')::int value, texto detail,origem sub FROM fila WHERE resultado->>'centavos' IS NOT NULL ORDER BY recebido DESC LIMIT 500",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Consultar": {
+      "main": [
+        [
+          {
+            "node": "Ler dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

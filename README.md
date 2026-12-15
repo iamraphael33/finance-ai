@@ -1,5 +1,13 @@
 # finance-ai
 
+## Dashboard interativo 3.0
+
+[Baixar o painel para abrir no navegador](dashboard/index.html) · [Vídeo de 36 segundos](dashboard/Demo.mp4) · [Instalação e n8n](dashboard/README.md) · [Prompt para Google AI Studio](dashboard/AI-Studio.md)
+
+![Visão geral de Finance AI](dashboard/Painel.jpg)
+
+O painel inclui uma demonstração offline e uma conexão opcional de leitura. No GitHub, use **Download raw file** para salvar o HTML. Os exemplos e vídeos anteriores continuam disponíveis abaixo.
+
 **Projeto 03 · Triagem de despesas com n8n, OCR e áudio**
 
 [Vídeo de 35 segundos](docs/Finance.mp4) · [Demo n8n](workflows/Demo.json) · [Versão avançada](workflows/Finance.json) · [Implantação](docs/Implantacao.md) · [Entrevista](docs/Entrevista.md) · [Roadmap](ROADMAP.md)
