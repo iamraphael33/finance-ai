@@ -1,0 +1,59 @@
+{
+  "name": "Finance AI • Entrada",
+  "nodes": [
+    {
+      "name": "Agenda",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "01-ingestion-0"
+    },
+    {
+      "name": "Receber extrações",
+      "type": "n8n-nodes-base.postgres",
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE fila SET estado='pendente' WHERE estado='recebido' RETURNING id",
+        "options": {}
+      },
+      "typeVersion": 2.6,
+      "position": [
+        280,
+        0
+      ],
+      "id": "01-ingestion-1"
+    }
+  ],
+  "connections": {
+    "Agenda": {
+      "main": [
+        [
+          {
+            "node": "Receber extrações",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  }
+}

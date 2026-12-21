@@ -1,10 +1,21 @@
 services:
+  painel:
+    build: ./dashboard
+    ports: ["127.0.0.1:4183:4183"]
+    volumes: ["./entrada/processados:/originais:ro"]
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      DASH_PASSWORD: ${DASH_PASSWORD:?Defina DASH_PASSWORD}
+      REVIEW_KEY: ${REVIEW_KEY:?Defina REVIEW_KEY}
+    depends_on: [postgres,n8n]
   extrator:
     build: ./media
     environment:
       PGPASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
       WHISPER_MODEL: ${WHISPER_MODEL:-tiny}
-    volumes: ["./entrada:/entrada:ro","cache:/root/.cache"]
+      TELEGRAM_TOKEN: ${TELEGRAM_TOKEN:-}
+      TELEGRAM_USER: ${TELEGRAM_USER:-}
+    volumes: ["./entrada:/entrada","cache:/root/.cache"]
     depends_on:
       postgres:
         condition: service_healthy

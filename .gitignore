@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 privado/
 entrada/
+node_modules/
+dist/
+*.log
+amostras/

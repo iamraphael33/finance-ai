@@ -1,0 +1,53 @@
+{
+  "name": "Finance AI • Incidentes",
+  "nodes": [
+    {
+      "name": "Falha",
+      "type": "n8n-nodes-base.errorTrigger",
+      "parameters": {},
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "05-error-handler-0"
+    },
+    {
+      "name": "Registrar falha",
+      "type": "n8n-nodes-base.postgres",
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO incidentes(execucao,fluxo,etapa) VALUES($1,$2,$3) ON CONFLICT DO NOTHING",
+        "options": {
+          "queryBatching": "independently",
+          "queryReplacement": "={{ [String($json.execution?.id||$execution.id),$json.workflow.name,$json.execution?.lastNodeExecuted||'trigger'] }}"
+        }
+      },
+      "typeVersion": 2.6,
+      "position": [
+        280,
+        0
+      ],
+      "id": "05-error-handler-1"
+    }
+  ],
+  "connections": {
+    "Falha": {
+      "main": [
+        [
+          {
+            "node": "Registrar falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  }
+}

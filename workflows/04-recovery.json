@@ -1,0 +1,59 @@
+{
+  "name": "Finance AI • Recuperação",
+  "nodes": [
+    {
+      "name": "Agenda",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "04-recovery-0"
+    },
+    {
+      "name": "Recuperar",
+      "type": "n8n-nodes-base.postgres",
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE fila SET estado=CASE WHEN tentativas>=3 THEN 'erro' ELSE 'pendente' END,reserva=NULL,versao=versao+1 WHERE (estado='processando' OR estado='pendente' AND tentativas>=3) AND (reserva IS NULL OR reserva<=now()) RETURNING id,estado",
+        "options": {}
+      },
+      "typeVersion": 2.6,
+      "position": [
+        280,
+        0
+      ],
+      "id": "04-recovery-1"
+    }
+  ],
+  "connections": {
+    "Agenda": {
+      "main": [
+        [
+          {
+            "node": "Recuperar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  }
+}

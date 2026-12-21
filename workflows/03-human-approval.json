@@ -1,0 +1,61 @@
+{
+  "name": "Finance AI • Decisão",
+  "nodes": [
+    {
+      "name": "Decisão",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "finance-decisao",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "firstEntryJson",
+        "options": {}
+      },
+      "typeVersion": 2,
+      "webhookId": "9ec640a8-f726-4432-ab64-122aadbccb42",
+      "position": [
+        0,
+        0
+      ],
+      "id": "03-human-approval-0"
+    },
+    {
+      "name": "Registrar",
+      "type": "n8n-nodes-base.postgres",
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT decidir($1::jsonb) status",
+        "options": {
+          "queryBatching": "independently",
+          "queryReplacement": "={{ [JSON.stringify($json.body)] }}"
+        }
+      },
+      "typeVersion": 2.6,
+      "position": [
+        280,
+        0
+      ],
+      "id": "03-human-approval-1"
+    }
+  ],
+  "connections": {
+    "Decisão": {
+      "main": [
+        [
+          {
+            "node": "Registrar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none"
+  }
+}
