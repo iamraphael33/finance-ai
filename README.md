@@ -1,15 +1,13 @@
-# LedgerFlow
+# Finance AI 4.0
 
 **Triagem de comprovantes com revisão humana**  
 n8n · PostgreSQL · Python · Tesseract · faster-whisper · Ollama · React
 
-Um cupom pode trazer subtotal, desconto, total e troco. O LedgerFlow verifica a proposta do modelo contra o texto extraído e separa os casos ambíguos. Só uma decisão humana coloca a despesa no saldo aprovado.
+Um cupom pode trazer subtotal, desconto, total e troco. O Finance AI verifica a proposta do modelo contra o texto extraído e separa os casos ambíguos. Só uma decisão humana coloca a despesa no saldo aprovado.
 
 [Vídeo de 36 segundos](assets/demo.mp4) · [Instalação e operação](docs/installation.md) · [Testes e métricas](docs/tests.md)
 
-![LedgerFlow na versão anterior com dados fictícios e painel de conferência](assets/painel.png)
-
-O vídeo e a captura usam o nome anterior, Finance AI. Mantivemos o endereço do repositório e os nomes internos para preservar instalações existentes.
+![Finance AI 4 com dados fictícios e painel de conferência](assets/painel.png)
 
 ## Experimente com dados fictícios
 
