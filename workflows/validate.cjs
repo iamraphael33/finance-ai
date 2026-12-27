@@ -20,12 +20,15 @@ function validar(m,raw){
    if(s.includes('NaN'))return pendente('Fala fora do padrão')
   }
  }
- const all=[...s.matchAll(/(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+|\d{1,7}),\d{2}(?![\d.,])/g)]
+ const all=[...s.matchAll(/(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+|\d{1,7}),\d{2}(?!\d|[.,](?!\s|$))/g)]
  const totals=all.filter(x=>/\b(?:total(?: a pagar)?|valor final)\s*[:=]?\s*(?:r\$\s*)?$/.test(s.slice(0,x.index)))
  const x=totals.length===1?totals[0]:all.length===1?all[0]:null
  if(!x||/\d\s+$/.test(s.slice(0,x.index))||/^\s*%/.test(s.slice(x.index+x[0].length))||(!totals.length&&/troco|desconto|sub\s*total|pago|parcela|imposto|taxa|%/.test(s)))return pendente('Total ambíguo')
  const valor=x[0].replaceAll('.',''),centavos=Number(valor.replace(',',''))
  if(centavos<1||centavos>999999999||v.valor!==valor)return pendente('Valor divergente')
+ // Preserve a decisão do operador quando o texto e a categoria entrarem em conflito.
+ if(/\buber\b/.test(s)&&!/\buber\s*eats\b/.test(s)&&/\b(corrida|viagem|trajeto)\b/.test(s)&&v.categoria!=='transporte')
+  return pendente('Confira a categoria da corrida de Uber')
  const campo=k=>typeof v[k]==='string'&&v[k]&&m.texto.toLowerCase().includes(v[k].toLowerCase())?v[k].slice(0,90):null
  return {centavos,categoria:v.categoria,moeda:'BRL',evidencia:x[0],estabelecimento:campo('estabelecimento'),data:campo('data'),cnpj:campo('cnpj'),documento:campo('documento')}
 }

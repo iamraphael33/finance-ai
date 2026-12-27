@@ -8,7 +8,7 @@ function save(file,name,nodes){
  n.position=[280*i,0];n.id=file+'-'+i
  if(i)connections[nodes[i-1].name]={main:[[{node:n.name,type:'main',index:0}]]}
  })
- fs.writeFileSync(__dirname+'/'+file+'.json',JSON.stringify({name:'Finance AI • '+name,nodes,connections,active:false,settings:{executionOrder:'v1',saveDataSuccessExecution:'none',saveDataErrorExecution:'none'}},null,2)+'\n')
+ fs.writeFileSync(__dirname+'/'+file+'.json',JSON.stringify({name:'LedgerFlow • '+name,nodes,connections,active:false,settings:{executionOrder:'v1',saveDataSuccessExecution:'none',saveDataErrorExecution:'none'}},null,2)+'\n')
 }
 save('01-ingestion','Entrada',[timer(1),sql('Receber extrações',"UPDATE fila SET estado='pendente' WHERE estado='recebido' RETURNING id")])
 const reserve=`WITH alvo AS (SELECT id FROM fila WHERE estado='pendente' AND tentativas<3

@@ -55,3 +55,11 @@ async function banco(){
  console.log('SQL OK')
 }
 if(process.argv.includes('--db'))banco().catch(e=>{console.error(e.message);process.exitCode=1})
+
+assert.equal(input('Total R$ 40,00. Troco R$ 60,00','40,00').centavos,4000)
+assert.equal(input('Total 40,00.','40,00').centavos,4000)
+for(const t of ['40,000','40,00.50','40,00,10'])assert.ok(input(t,'40,00').motivo)
+const corrida=(texto,categoria)=>validar({texto,categorias:['transporte','alimentacao']},JSON.stringify({valor:'25,00',categoria}))
+assert.ok(corrida('Corrida de Uber R$ 25,00','alimentacao').motivo)
+assert.equal(corrida('Corrida de Uber R$ 25,00','transporte').centavos,2500)
+assert.equal(corrida('Uber Eats R$ 25,00','alimentacao').centavos,2500)

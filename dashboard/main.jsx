@@ -47,7 +47,7 @@ function App(){
    note(db.demo?'Simulação local atualizada.':'Decisão registrada.')
   }catch{note('Decisão não confirmada. Atualize e confira a fila antes de repetir.')}finally{lock(false)}
  }
- return <><header><b><i>◈</i> Finance AI</b><span className="notice">{db.demo?'DEMO · dados fictícios':'Revisão local'}</span><button onClick={()=>document.body.classList.toggle('dark')}>Alternar tema</button></header>
+ return <><header><b><i>◈</i> LedgerFlow</b><span className="notice">{db.demo?'DEMO · dados fictícios':'Revisão local'}</span><button onClick={()=>document.body.classList.toggle('dark')}>Alternar tema</button></header>
  <main><h1>Conferência de despesas</h1><small>Somente valores aprovados entram no total. Datas de recebimento em UTC.</small>
  <div className="flex"><select onChange={e=>filter(e.target.value)}><option value="">Todos os estados</option>{Object.entries(names).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select>
  <select onChange={e=>choose(e.target.value)}><option value="">Todas as categorias</option>{db.cats.map(k=><option key={k}>{k}</option>)}</select>
