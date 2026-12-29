@@ -4,9 +4,9 @@ function validar(m,raw){
  if(m.truncado||!m.texto.trim())return pendente('Texto incompleto')
  let v
  try{v=JSON.parse(raw)}catch{return pendente('Resposta inválida')}
- if(!v||!m.categorias.includes(v.categoria))return pendente('Categoria inválida')
+ if(!v||!Array.isArray(m.categorias)||!m.categorias.includes(v.categoria))return pendente('Categoria inválida')
  let s=m.texto.normalize('NFKC').toLowerCase().replace(/\b\d{4}-\d{2}-\d{2}\b/g,' ')
- if(/us\$|usd|eur|€|£|dólar|estorno|reembolso|[−–—-]\s*(?:r\$\s*)?\d|\d,\d\d\s*[-−]|\(\s*(?:r\$\s*)?\d+,\d{2}\s*\)/i.test(s))return pendente('Verifique moeda ou sinal')
+ if(/us\$|usd|eur|€|£|dólar|estorno|reembolso|[−–—-]\s*(?:r\$\s*)?\d|\d,\d\d\s*[-−]|\(\s*(?:r\$\s*)?[\d.]+,\d{2}\s*\)/i.test(s))return pendente('Verifique moeda ou sinal')
  if(m.origem==='audio'){
   const u='zero um dois três quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove'.split(' ')
   const d='x x vinte trinta quarenta cinquenta sessenta setenta oitenta noventa'.split(' ')
@@ -20,6 +20,8 @@ function validar(m,raw){
    if(s.includes('NaN'))return pendente('Fala fora do padrão')
   }
  }
+ // OCR pode separar o prefixo de subtotal com espaços ou hífen.
+ s=s.replace(/\bsub[\s-]+total\b/g,'subtotal')
  const all=[...s.matchAll(/(?<![\d.,])(?:\d{1,3}(?:\.\d{3})+|\d{1,7}),\d{2}(?!\d|[.,](?!\s|$))/g)]
  const totals=all.filter(x=>/\b(?:total(?: a pagar)?|valor final)\s*[:=]?\s*(?:r\$\s*)?$/.test(s.slice(0,x.index)))
  const x=totals.length===1?totals[0]:all.length===1?all[0]:null

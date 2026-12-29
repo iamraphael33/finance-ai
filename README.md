@@ -61,3 +61,7 @@ docker compose -f docker-compose.yml -f compose.leve.yaml up -d
 ```
 
 Repita os dois parâmetros `-f` ao gerenciar esse ambiente. O modo leve não desliga contêineres já ativos e não substitui o modelo por uma API. Mantenha as automações que exigem IA local desativadas. O procedimento completo do guia continua disponível para quem usa o modelo local.
+
+### Testar a fila sem Ollama
+
+O [ensaio local](docs/tests.md#ensaio-da-fila-sem-chave-de-api) percorre os nós de código e as consultas SQL com dados fictícios. Verifica duplicatas, correção manual, rejeição e falhas repetidas. Usa respostas simuladas e um banco temporário em memória.

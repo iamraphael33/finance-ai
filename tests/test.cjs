@@ -63,3 +63,9 @@ const corrida=(texto,categoria)=>validar({texto,categorias:['transporte','alimen
 assert.ok(corrida('Corrida de Uber R$ 25,00','alimentacao').motivo)
 assert.equal(corrida('Corrida de Uber R$ 25,00','transporte').centavos,2500)
 assert.equal(corrida('Uber Eats R$ 25,00','alimentacao').centavos,2500)
+
+for(const texto of ['SUB TOTAL 42,90','Sub-total R$ 42,90','SUB\nTOTAL 42,90'])
+ assert.equal(input(texto).motivo,'Total ambíguo')
+assert.equal(input('SUB TOTAL 45,00 TOTAL R$ 42,90').centavos,4290)
+assert.equal(input('(R$ 1.042,90)','1042,90').motivo,'Verifique moeda ou sinal')
+assert.equal(validar({texto:'TOTAL 42,90',categorias:null},'{}').motivo,'Categoria inválida')
