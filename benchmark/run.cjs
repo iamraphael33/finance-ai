@@ -23,7 +23,7 @@ function avaliar([texto,valor,categoria,grupo,origem='ocr'],raw) {
       correto && classe && resultado.centavos===Number(valor.replace(',',''))
   }
 }
-async function executar(nome,n,chave,send=fetch) {
+async function executar(nome,n,chave,send=fetch,wait=require('node:timers/promises').setTimeout) {
   const [model,url,,entrada,saida]=provedores[nome]
   const itens=[]
   // Intercala os três grupos até em lotes pequenos.
@@ -35,13 +35,19 @@ async function executar(nome,n,chave,send=fetch) {
     else body.max_completion_tokens=1024
     if(nome==='openai') body.reasoning_effort='none'
     if(nome==='groq') body.reasoning_effort='low'
+    // Cinco chamadas por minuto com margem para a janela de tokens.
+    if(nome==='groq' && i>0) await wait(13000)
     const inicio=performance.now()
     let data
     try {
       const res=await send(url+'/chat/completions',{method:'POST',redirect:'error',
         headers:{Authorization:'Bearer '+chave,'Content-Type':'application/json'},
         signal:AbortSignal.timeout(30000),body:JSON.stringify(body)})
-      if(!res.ok) return {model,itens,interrompido:'HTTP '+res.status,caso:indice+1}
+      if(!res.ok) {
+        const retry=res.status===429 ? res.headers.get('retry-after') : null
+        return {model,itens,interrompido:'HTTP '+res.status,caso:indice+1,
+          esperarSegundos:retry && /^\d+$/.test(retry)?Number(retry):undefined}
+      }
       data=await res.json()
     } catch { return {model,itens,interrompido:'Rede, timeout ou resposta inválida',caso:indice+1} }
     const {prompt_tokens:input,completion_tokens:output}=data?.usage||{}
@@ -63,10 +69,12 @@ module.exports={avaliar,executar,provedores}
 if(require.main===module) {
   const [flag,nome,tamanho,...extra]=process.argv.slice(2)
   if(!flag) console.log('Modo offline. Nenhuma API chamada.',casos.length,'casos.',Object.keys(provedores))
-  else if(flag!=='--real'||!Object.hasOwn(provedores,nome)||!['1','3','24'].includes(tamanho)||extra.length)
-    throw Error('Use --real <openai|groq|google> <1|3|24>')
+  else if(flag!=='--real'||!Object.hasOwn(provedores,nome)||!['1','3','24'].includes(tamanho)||(extra.length && (extra.length!==1||extra[0]!=='--stdin')))
+    throw Error('Use --real <openai|groq|google> <1|3|24> [--stdin]')
   else {
-    const chave=process.env[provedores[nome][2]]
+    const chave=extra[0]==='--stdin'
+      ? require('node:fs').readFileSync(0,'utf8').trim()
+      : process.env[provedores[nome][2]]
     if(!chave?.trim()) throw Error('Credencial ausente')
     executar(nome,Number(tamanho),chave).then(r=>{
       console.log(JSON.stringify(r,null,2))

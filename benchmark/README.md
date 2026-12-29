@@ -36,3 +36,19 @@ Consulta em 29/12/2026. Tarifas padrão de entrada e saída sem cache, descontos
 | [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/pricing) | 0,25 | 1,50 |
 
 A OpenAI [anunciou a retirada do GPT-5.4 nano](https://developers.openai.com/api/docs/deprecations) e indica o Luna como substituto. Os adaptadores usam Chat Completions com configurações próprias. A disponibilidade e a compatibilidade de cada conta ainda precisam de validação ao vivo.
+
+### Groq no Docker com PowerShell 5.1
+
+A pausa de 13 segundos entre respostas e novas chamadas da Groq fica fora da medição de latência. São 299 segundos de espera no lote de 24. Não há coordenação entre execuções. Use um lote por vez e confira a cota disponível. Se ocorrer HTTP 429, o lote para e indica esperarSegundos quando o provedor retorna Retry-After em segundos.
+
+O exemplo envia um caso fictício à Groq. A chave digitada fica mascarada e segue pela entrada padrão do contêiner. Cole o bloco inteiro, depois digite a chave no prompt. Não coloque a chave no código.
+
+    & {
+      $segredo = Read-Host "Chave Groq" -AsSecureString
+      try {
+        [System.Net.NetworkCredential]::new("", $segredo).Password |
+          docker run --rm -i --pull=never --entrypoint node -v "${PWD}\benchmark:/teste/benchmark:ro" -v "${PWD}\workflows:/teste/workflows:ro" -w /teste finance-ai-painel:latest benchmark/run.cjs --real groq 1 --stdin
+      } finally {
+        $segredo.Dispose()
+      }
+    }

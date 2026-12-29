@@ -12,13 +12,15 @@ async function test(){
   }
   const reports=[]
   for(const nome of Object.keys(provedores)){
+    const pausas=[]
     const r=await executar(nome,24,'fake',async(url,opts)=>{
       const body=JSON.parse(opts.body)
       assert.equal(body.model,provedores[nome][0])
       const c=casos.find(c=>c[0]===body.messages[1].content)
       return Response.json({choices:[{finish_reason:'stop',message:{content:resposta(c)}}],
         usage:{prompt_tokens:1000,completion_tokens:200}})
-    })
+    },async ms=>pausas.push(ms))
+    assert.deepEqual(pausas,nome==='groq'?Array(23).fill(13000):[])
     reports.push(r)
     assert.equal(r.valores,16)
     assert.equal(r.categorias,16)
@@ -28,8 +30,9 @@ async function test(){
     assert.equal(new Set(r.itens.map(x=>x.id)).size,24)
     const custo={openai:0.0048,groq:0.005808,google:0.0132}
     assert.ok(Math.abs(r.usdEstimado-custo[nome])<1e-9)
-    const falha=await executar(nome,3,'fake',async()=>new Response('',{status:429}))
+    const falha=await executar(nome,3,'fake',async()=>new Response('',{status:429,headers:{'Retry-After':'45'}}))
     assert.equal(falha.interrompido,'HTTP 429')
+    assert.equal(falha.esperarSegundos,45)
     assert.equal(falha.itens.length,0)
   }
   const comparar=require("./compare.cjs")
