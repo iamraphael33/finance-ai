@@ -43,3 +43,13 @@ Opcional, com a dependência PGlite indicada em docs/tests.md instalada em tests
     node benchmark/v2/duplicidade.cjs
 
 Esse teste usa o SQL Concluir do workflow real em um banco temporário com dados fictícios, 10 duplicatas e 10 controles. No modo normal a comparação usa o histórico sintético de cada documento em memória.
+
+## Menu interativo via Docker sem script PowerShell
+
+No PowerShell, na raiz do repositório, crie a pasta de saída e inicie o menu. O comando permite conexão de rede para as opções 2 e 3. Abrir o menu executa somente testes simulados. A tecla 0 encerra.
+
+    $pasta = Join-Path $env:LOCALAPPDATA 'Finance-AI\Benchmarks\V2'
+    New-Item -ItemType Directory -Force -Path $pasta | Out-Null
+    docker run --rm -it --pull=never --entrypoint node -v "${PWD}\benchmark:/app/benchmark:ro" -v "${PWD}\workflows:/app/workflows:ro" -v "${pasta}:/dados" -w /app/benchmark/v2 finance-ai-painel:latest menu.cjs
+
+Use 2 para Groq 120B e 3 para Gemini. Escolha dev e 1 para o primeiro teste de cada provedor. Cole apenas a chave correspondente quando aparecer o aviso de chave oculta. Nada aparece durante a digitação. Pressione Enter. Em caso de falha, leia a mensagem antes de tentar novamente. Para abrir a pasta no Windows depois de sair do menu, use `Invoke-Item $pasta`. O menu usa os mesmos resultados e as mesmas cotas locais do iniciar.ps1.
