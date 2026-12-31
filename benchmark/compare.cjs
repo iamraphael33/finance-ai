@@ -3,8 +3,10 @@ const assert=require('node:assert/strict')
 const {provedores}=require('./run.cjs')
 const casos=require('./casos.json')
 function comparar(reports){
-  assert.equal(reports.length,3)
-  for(const [modelo] of Object.values(provedores)) assert.ok(reports.some(r=>r.model===modelo))
+  assert.ok([3,4].includes(reports.length))
+  const modelos=new Set(reports.map(r=>r.model))
+  assert.equal(modelos.size,reports.length)
+  for(const modelo of modelos) assert.ok(Object.values(provedores).some(([id])=>id===modelo))
   const linhas=reports.map(r=>{
     assert.ok(!r.interrompido && r.itens.length===24 && new Set(r.itens.map(x=>x.id)).size===24)
     for(const x of r.itens){

@@ -23,7 +23,7 @@ Em PowerShell 5.1, substitua cada redirecionamento por um pipe para Out-File -En
 
 ## Critérios
 
-A comparação exige três lotes completos, com uso informado. Valor exato vale 30 pontos, categoria 20, acerto conjunto dos casos complexos com validação 15 e abstenção explícita nos casos de risco 15. Resposta inválida não ganha pontos por abstenção. Uma proposta de risco que passa pelo validador impede nota final para aquele modelo. O tempo p95 e o custo estimado recebem até 10 pontos cada, proporcionais ao menor valor dividido pelo observado. O p95 inclui rede. A amostra pequena serve para triagem inicial, sem inferir desempenho em escala.
+A comparação exige três ou quatro lotes completos de modelos distintos, com uso informado. Valor exato vale 30 pontos, categoria 20, acerto conjunto dos casos complexos com validação 15 e abstenção explícita nos casos de risco 15. Resposta inválida não ganha pontos por abstenção. Uma proposta de risco que passa pelo validador impede nota final para aquele modelo. O tempo p95 e o custo estimado recebem até 10 pontos cada, proporcionais ao menor valor dividido pelo observado. O p95 inclui rede. A amostra pequena serve para triagem inicial, sem inferir desempenho em escala.
 
 ## Preços de referência em USD por milhão de tokens de texto
 
@@ -32,10 +32,15 @@ Consulta em 29/12/2026. Tarifas padrão de entrada e saída sem cache, descontos
 | Modelo | Entrada | Saída |
 |---|---:|---:|
 | [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) | 0,10 | 0,50 |
+| [GPT-OSS 120B na Groq](https://console.groq.com/docs/model/openai/gpt-oss-120b) | 0,33 | 0,71 |
 | [GPT-OSS 20B na Groq](https://console.groq.com/docs/model/openai/gpt-oss-20b) | 0,17 | 0,36 |
 | [Gemini 3.1 Flash-Lite](https://ai.google.dev/gemini-api/docs/pricing) | 0,25 | 1,50 |
 
 A OpenAI [anunciou a retirada do GPT-5.4 nano](https://developers.openai.com/api/docs/deprecations) e indica o Luna como substituto. Os adaptadores usam Chat Completions com configurações próprias. A disponibilidade e a compatibilidade de cada conta ainda precisam de validação ao vivo.
+
+### GPT-OSS 120B na Groq
+
+No bloco abaixo, use `--real groq120 1 --stdin` para o primeiro caso. O seletor `groq` continua apontando para o 20B. Use a chave Groq em ambos. Salve os resultados em arquivos distintos. Para comparar sem o Luna, passe os três relatórios completos (20B, 120B, Gemini) ao compare.cjs. As notas de custo e latência são relativas ao conjunto de modelos utilizado. Recalcule ao incluir o quarto modelo.
 
 ### Groq no Docker com PowerShell 5.1
 
