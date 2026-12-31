@@ -52,3 +52,9 @@ O exemplo envia um caso fictício à Groq. A chave digitada fica mascarada e seg
         $segredo.Dispose()
       }
     }
+
+### Gemini 3.1 Flash-Lite
+
+No mesmo bloco PowerShell acima, troque o texto do prompt para "Chave Gemini" e os argumentos finais por `--real google 1 --stdin`. Use a chave do projeto Google AI Studio escolhido. Verifique o plano e as cotas antes de executar. Envie somente dados fictícios.
+
+Para uma cota de 15 requisições por minuto, o benchmark espera 5 segundos após cada resposta antes da próxima chamada do lote Google. Isso soma 115 segundos de pausas em 24 casos. A latência reportada exclui essas pausas. O intervalo não controla outras execuções, consumo de tokens ou limites diários do projeto.

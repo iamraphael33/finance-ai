@@ -23,8 +23,9 @@ function avaliar([texto,valor,categoria,grupo,origem='ocr'],raw) {
       correto && classe && resultado.centavos===Number(valor.replace(',',''))
   }
 }
-async function executar(nome,n,chave,send=fetch,wait=require('node:timers/promises').setTimeout) {
+async function executar(nome,n,chave,send=fetch,wait=require('node:timers/promises').setTimeout,now=()=>performance.now()) {
   const [model,url,,entrada,saida]=provedores[nome]
+  const pausaMs = {groq:13000, google:5000, openai:0}[nome]
   const itens=[]
   // Intercala os três grupos até em lotes pequenos.
   for(let i=0;i<n;i++) {
@@ -35,9 +36,9 @@ async function executar(nome,n,chave,send=fetch,wait=require('node:timers/promis
     else body.max_completion_tokens=1024
     if(nome==='openai') body.reasoning_effort='none'
     if(nome==='groq') body.reasoning_effort='low'
-    // Cinco chamadas por minuto com margem para a janela de tokens.
-    if(nome==='groq' && i>0) await wait(13000)
-    const inicio=performance.now()
+    // O intervalo entre chamadas não entra na latência do provedor.
+    if(i>0 && pausaMs) await wait(pausaMs)
+    const inicio=now()
     let data
     try {
       const res=await send(url+'/chat/completions',{method:'POST',redirect:'error',
@@ -53,7 +54,7 @@ async function executar(nome,n,chave,send=fetch,wait=require('node:timers/promis
     const {prompt_tokens:input,completion_tokens:output}=data?.usage||{}
     const usd=[input,output].every(x=>Number.isSafeInteger(x)&&x>=0)?(input*entrada+output*saida)/1e6:null
     const msg=data?.choices?.[0]
-    itens.push({id:indice+1,ms:Math.round(performance.now()-inicio),input,output,usd,
+    itens.push({id:indice+1,ms:Math.round(now()-inicio),input,output,usd,
       ...avaliar(caso,msg?.finish_reason==='stop'?msg.message?.content:'')})
   }
   const contar=k=>itens.filter(x=>x[k]===true).length
