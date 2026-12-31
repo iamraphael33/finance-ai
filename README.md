@@ -65,3 +65,7 @@ Repita os dois parâmetros `-f` ao gerenciar esse ambiente. O modo leve não des
 ### Testar a fila sem Ollama
 
 O [ensaio local](docs/tests.md#ensaio-da-fila-sem-chave-de-api) percorre os nós de código e as consultas SQL com dados fictícios. Verifica duplicatas, correção manual, rejeição e falhas repetidas. Usa respostas simuladas e um banco temporário em memória.
+
+### Comparar três modelos de IA
+
+O [benchmark de triagem](benchmark/README.md) reúne 24 documentos fictícios com gabarito. O teste offline usa respostas simuladas e não exige credenciais. O ensaio real é opcional e separado da fila de produção.
