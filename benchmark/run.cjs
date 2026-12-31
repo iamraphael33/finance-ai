@@ -25,7 +25,7 @@ function avaliar([texto,valor,categoria,grupo,origem='ocr'],raw) {
 }
 async function executar(nome,n,chave,send=fetch,wait=require('node:timers/promises').setTimeout,now=()=>performance.now()) {
   const [model,url,,entrada,saida]=provedores[nome]
-  const pausaMs = {groq:13000, google:5000, openai:0}[nome]
+  const pausaMs = {groq:13000, google:5000, openai:7000}[nome]
   const itens=[]
   // Intercala os três grupos até em lotes pequenos.
   for(let i=0;i<n;i++) {
@@ -46,7 +46,16 @@ async function executar(nome,n,chave,send=fetch,wait=require('node:timers/promis
         signal:AbortSignal.timeout(30000),body:JSON.stringify(body)})
       if(!res.ok) {
         const retry=res.status===429 ? res.headers.get('retry-after') : null
-        return {model,itens,interrompido:'HTTP '+res.status,caso:indice+1,
+        let codigo
+        if(nome==='openai' && res.status===429) {
+          // Nunca inclua mensagem bruta de erro ou dados da conta no relatório.
+          const erro=(await res.json().catch(()=>null))?.error
+          const conhecidos=['credit_balance_exhausted','insufficient_quota','rate_limit_exceeded',
+            'rate_limit_error','organization_spend_limit_exceeded','project_spend_limit_exceeded',
+            'api_key_spend_limit_exceeded']
+          codigo=[erro?.code,erro?.type].find(c=>conhecidos.includes(c))
+        }
+        return {model,itens,interrompido:'HTTP '+res.status,caso:indice+1,codigo,
           esperarSegundos:retry && /^\d+$/.test(retry)?Number(retry):undefined}
       }
       data=await res.json()

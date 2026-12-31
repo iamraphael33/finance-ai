@@ -22,7 +22,7 @@ async function test(){
       return Response.json({choices:[{finish_reason:'stop',message:{content:resposta(c)}}],
         usage:{prompt_tokens:1000,completion_tokens:200}})
     },async ms=>{ pausas.push(ms); tempo+=ms },()=>tempo)
-    const intervalo={groq:13000,google:5000,openai:0}[nome]
+    const intervalo={groq:13000,google:5000,openai:7000}[nome]
     assert.deepEqual(pausas,intervalo?Array(23).fill(intervalo):[])
     assert.equal(tempo,24*450+23*intervalo)
     assert.ok(r.itens.every(x=>x.ms===450))
@@ -40,6 +40,16 @@ async function test(){
     assert.equal(falha.interrompido,'HTTP 429')
     assert.equal(falha.esperarSegundos,45)
     assert.equal(falha.itens.length,0)
+  }
+  for(const code of ['credit_balance_exhausted','rate_limit_exceeded','insufficient_quota','desconhecido']){
+    let chamadas=0
+    const falha=await executar('openai',3,'fake',async()=>{
+      chamadas++
+      return Response.json({error:{code,message:'privado'}},{status:429})
+    })
+    assert.equal(chamadas,1)
+    assert.equal(falha.codigo,code==='desconhecido'?undefined:code)
+    assert.ok(!JSON.stringify(falha).includes('privado'))
   }
   const comparar=require("./compare.cjs")
   assert.equal(comparar(reports)[0].qualidade,80)

@@ -58,3 +58,7 @@ O exemplo envia um caso fictício à Groq. A chave digitada fica mascarada e seg
 No mesmo bloco PowerShell acima, troque o texto do prompt para "Chave Gemini" e os argumentos finais por `--real google 1 --stdin`. Use a chave do projeto Google AI Studio escolhido. Verifique o plano e as cotas antes de executar. Envie somente dados fictícios.
 
 Para uma cota de 15 requisições por minuto, o benchmark espera 5 segundos após cada resposta antes da próxima chamada do lote Google. Isso soma 115 segundos de pausas em 24 casos. A latência reportada exclui essas pausas. O intervalo não controla outras execuções, consumo de tokens ou limites diários do projeto.
+
+### GPT-6 Luna
+
+Use o mesmo bloco Docker com a chave da OpenAI e os argumentos finais `--real openai 1 --stdin` somente se o projeto tiver acesso à API e orçamento autorizado. As cotas de requisições não garantem saldo disponível. O lote OpenAI aguarda 7 segundos entre respostas e novas chamadas, fora da latência medida. Em HTTP 429 o teste para sem repetir. O campo codigo, quando disponível, diferencia saldo esgotado (credit_balance_exhausted), cota insuficiente (insufficient_quota), limite de gastos e frequência excessiva (rate_limit_exceeded).
